@@ -269,3 +269,27 @@ test('analyzeQuery detects Chinese, Japanese, and Russian intents accurately', (
   assert.equal(Intent.analyzeQuery('что такое блокчейн объясни', ruSettings).recommendedEngineId, 'perplexity');
   assert.equal(Intent.analyzeQuery('приватность анонимно без рекламы', ruSettings).recommendedEngineId, 'brave');
 });
+
+test('analyzeQuery detects Spanish, French, and German intent signals across all categories', () => {
+  const settings = Storage.mergeWithDefaults(null);
+  const cases = [
+    ['repositorio de código abierto', 'coding_repo'],
+    ['déboguer une erreur de syntaxe', 'coding_debug'],
+    ['wissenschaftliche forschung und artikel', 'academic'],
+    ['tráiler y videoclip de una canción', 'video'],
+    ['avis des utilisateurs et comparatif', 'community_review'],
+    ['wer ist die biografie von ada lovelace', 'reference'],
+    ['datenschutz und ohne tracking', 'privacy'],
+    ['qué es y cómo funciona la computación cuántica', 'ai_explain'],
+    ['qu’est-ce que la blockchain et comment fonctionne-t-elle', 'ai_explain'],
+    ['wie funktioniert maschinelles lernen und was ist es', 'ai_explain'],
+  ];
+
+  for (const [query, expectedIntent] of cases) {
+    assert.equal(
+      Intent.analyzeQuery(query, settings).intentId,
+      expectedIntent,
+      `Unexpected intent for query: ${query}`
+    );
+  }
+});
